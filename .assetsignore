@@ -1,0 +1,12 @@
+# Fichiers du dépôt qui ne doivent JAMAIS être publiés sur quartiercoop.fr
+.git
+.github
+scripts
+supabase
+pastilles
+*.sql
+*.md
+LICENSE
+test-connexion.html
+wrangler.jsonc
+.assetsignore

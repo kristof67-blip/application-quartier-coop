@@ -1,0 +1,6 @@
+{
+  // Site Quartier Coop : fichiers statiques publiés sur le Worker existant.
+  "name": "patient-bonus-c9d2",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./" }
+}
