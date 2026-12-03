@@ -130,3 +130,7 @@ Christophe Douniau : hello@quartiercoop.fr
 ## Thèmes saisonniers
 
 L'accueil change tout seul selon la date : Noël, hiver, Pâques (date calculée chaque année), printemps, 14 juillet, été, rentrée, automne et Halloween. Pour tester un thème sans attendre la date, ajouter `?saison=noel` (ou `hiver`, `paques`, `printemps`, `juillet`, `ete`, `rentree`, `automne`, `halloween`) à l'adresse du site. Les animations s'arrêtent avec le bouton « Animations de saison » du menu Plus, et par défaut sur les appareils réglés pour réduire les mouvements.
+
+## Déploiement
+
+À chaque fusion sur la branche `main`, Cloudflare (Worker `patient-bonus-c9d2`) republie automatiquement le site sur quartiercoop.fr. Les fichiers listés dans `.assetsignore` ne sont jamais publiés.
