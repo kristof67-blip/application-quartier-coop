@@ -10,11 +10,11 @@ select cron.unschedule('purge-publications') where exists (select 1 from cron.jo
 select cron.schedule(
   'purge-publications',
   '15 2 * * *',
-  $$ select net.http_post(
+  $qc$ select net.http_post(
        url := 'https://cfdmvlpmyzwrupzphtha.supabase.co/functions/v1/purge-publications',
        headers := jsonb_build_object('Content-Type', 'application/json', 'x-purge-secret', 'VOTRE_PURGE_SECRET'),
        body := '{}'::jsonb
-     ) $$
+     ) $qc$
 );
 
 -- Pour vérifier : select jobname, schedule, active from cron.job;
