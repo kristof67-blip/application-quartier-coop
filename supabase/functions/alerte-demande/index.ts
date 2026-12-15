@@ -7,8 +7,8 @@
 //   BREVO_API_KEY   clé API Brevo restreinte aux e-mails transactionnels
 //   MAIL_FROM       adresse d'expédition validée dans Brevo (ex. christophe@quartiercoop.fr)
 // Secret facultatif :
-//   ALERT_TO        adresse(s) qui reçoivent l'alerte (séparées par des virgules, ex. hello@quartiercoop.fr).
-//                   Absent : l'alerte va aux comptes administrateur et propriétaire du site.
+//   ALERT_TO        adresse(s) qui reçoivent aussi l'alerte, en plus des comptes administrateur et
+//                   propriétaire du site (séparées par des virgules, ex. hello@quartiercoop.fr).
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const esc = (s: unknown) =>
@@ -29,17 +29,16 @@ Deno.serve(async (req) => {
     const { data } = await sb.from("acteurs").select("nom").eq("id", record.acteur_id).maybeSingle();
     structure = data?.nom || "";
   }
-  const to: { email: string }[] = [];
-  const fixes = (Deno.env.get("ALERT_TO") ?? "").split(",").map((a) => a.trim()).filter(Boolean);
-  if (fixes.length) {
-    for (const email of fixes) to.push({ email });
-  } else {
-    const { data: eq } = await sb.from("membres").select("user_id").in("role", ["administrateur", "proprietaire"]);
-    for (const m of eq || []) {
-      const { data } = await sb.auth.admin.getUserById(m.user_id);
-      if (data?.user?.email) to.push({ email: data.user.email });
-    }
+  const adresses = new Set<string>();
+  const { data: eq } = await sb.from("membres").select("user_id").in("role", ["administrateur", "proprietaire"]);
+  for (const m of eq || []) {
+    const { data } = await sb.auth.admin.getUserById(m.user_id);
+    if (data?.user?.email) adresses.add(data.user.email.toLowerCase());
   }
+  for (const a of (Deno.env.get("ALERT_TO") ?? "").split(",")) {
+    if (a.trim()) adresses.add(a.trim().toLowerCase());
+  }
+  const to = [...adresses].map((email) => ({ email }));
   if (!to.length) return new Response("aucun destinataire", { status: 200 });
 
   const html = `<p>Nouvelle demande d'accès sur Quartier Coop.</p>
