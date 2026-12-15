@@ -6,6 +6,9 @@
 //   WEBHOOK_SECRET  texte secret, identique à l'en-tête « x-webhook-secret » du webhook
 //   BREVO_API_KEY   clé API Brevo restreinte aux e-mails transactionnels
 //   MAIL_FROM       adresse d'expédition validée dans Brevo (ex. christophe@quartiercoop.fr)
+// Secret facultatif :
+//   ALERT_TO        adresse(s) qui reçoivent l'alerte (séparées par des virgules, ex. hello@quartiercoop.fr).
+//                   Absent : l'alerte va aux comptes administrateur et propriétaire du site.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const esc = (s: unknown) =>
@@ -26,11 +29,16 @@ Deno.serve(async (req) => {
     const { data } = await sb.from("acteurs").select("nom").eq("id", record.acteur_id).maybeSingle();
     structure = data?.nom || "";
   }
-  const { data: eq } = await sb.from("membres").select("user_id").in("role", ["administrateur", "proprietaire"]);
   const to: { email: string }[] = [];
-  for (const m of eq || []) {
-    const { data } = await sb.auth.admin.getUserById(m.user_id);
-    if (data?.user?.email) to.push({ email: data.user.email });
+  const fixes = (Deno.env.get("ALERT_TO") ?? "").split(",").map((a) => a.trim()).filter(Boolean);
+  if (fixes.length) {
+    for (const email of fixes) to.push({ email });
+  } else {
+    const { data: eq } = await sb.from("membres").select("user_id").in("role", ["administrateur", "proprietaire"]);
+    for (const m of eq || []) {
+      const { data } = await sb.auth.admin.getUserById(m.user_id);
+      if (data?.user?.email) to.push({ email: data.user.email });
+    }
   }
   if (!to.length) return new Response("aucun destinataire", { status: 200 });
 
