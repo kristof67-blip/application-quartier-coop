@@ -1,11 +1,12 @@
--- Quartier Coop · Étape 10 : Paroles à l'abri d'un envoi en masse, demandes d'accès pro plus sûres
+-- Quartier Coop · Étape 10 : Paroles à l'abri d'un envoi en masse, demandes d'accès pro plus souples
 -- À coller dans SQL Editor > « Create a new snippet », puis « Run ». Peut être relancé sans danger.
 -- À exécuter APRÈS 09-lot1-securite.sql. Ne supprime ni ne modifie aucun sujet ni aucune demande.
 --
 -- Contenu :
 --   1. Paroles : 5 sujets par heure au maximum depuis une même connexion à internet. Une seule personne
 --      ne peut plus remplir la file d'attente ; le plafond général passe de 100 à 500 sujets en attente.
---   2. Demandes d'accès pro : une « nouvelle structure » ne peut pas porter le nom d'une structure existante.
+--   2. Demandes d'accès pro : le demandeur écrit librement le nom de sa structure. Si elle existe déjà, la demande
+--      y est reliée toute seule ; l'administrateur peut toujours choisir une autre structure en acceptant.
 
 -- 1. PAROLES ------------------------------------------------------------------------
 -- Adresse internet de l'envoi, gardée une heure pour compter, puis effacée. Table invisible depuis le site.
@@ -69,12 +70,10 @@ begin
   new.email := (select email from auth.users where id = new.user_id);
   new.statut := 'en_attente';
   new.traite_par := null;
-  new.structure_nom := btrim(new.structure_nom);
-  if new.acteur_id is null and exists (select 1 from acteurs where lower(nom) = lower(new.structure_nom)) then
-    raise exception 'Cette structure existe déjà : choisissez-la dans la liste.';
-  end if;
-  if new.structure_nom ~ '[<>]' then
-    raise exception 'Le nom de la structure ne peut pas contenir les signes < et >.';
+  new.structure_nom := btrim(translate(new.structure_nom, '<>', ''));   -- pas de code dans un nom affiché
+  if new.acteur_id is null then
+    select id into new.acteur_id from acteurs where lower(nom) = lower(new.structure_nom) limit 1;
+    if new.acteur_id is not null then new.structure_nom := null; end if;
   end if;
   if (select count(*) from demandes_pro where user_id = new.user_id) >= 5 then
     raise exception 'Trop de demandes pour ce compte';
