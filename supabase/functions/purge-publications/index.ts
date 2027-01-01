@@ -4,7 +4,7 @@
 //
 // Durées de conservation après la fin de la publication :
 //   plats du jour : 15 jours après la date de publication
-//   événements    : 3 mois après le début
+//   événements    : 3 mois après la fin (ou après le début s'il n'y a pas de date de fin)
 //   bons plans    : 1 mois après la date de fin
 // Les actualités (sans date de fin) ne sont pas touchées.
 //
@@ -42,7 +42,8 @@ Deno.serve(async (req) => {
   };
   const requetes = {
     plats: db.from("plats").select("id,titre,photo_path,acteurs(nom)").lt("publie_le", coupures.plats),
-    evenements: db.from("evenements").select("id,titre,photo_path,acteurs(nom)").lt("debut", coupures.evenements),
+    evenements: db.from("evenements").select("id,titre,photo_path,acteurs(nom)")
+      .or(`fin.lt.${coupures.evenements},and(fin.is.null,debut.lt.${coupures.evenements})`),
     bons_plans: db.from("bons_plans").select("id,titre,photo_path,acteurs(nom)").lt("fin", coupures.bons_plans),
   };
   const perimees: Record<string, any[]> = {};
