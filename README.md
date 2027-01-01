@@ -50,7 +50,7 @@ Ce dépôt contient le code du site.
 | `horaires.json`, `scripts/horaires.py` | Passages prévus aux 3 arrêts, recalculés automatiquement toutes les 3 heures |
 | `spl-actus.json`, `scripts/spl_actus.py` | Actualités de la SPL des Deux Rives, relevées chaque jour |
 | `.github/workflows/` | Lancement automatique de ces deux mises à jour |
-| `01-schema.sql` à `09-lot1-securite.sql` | Structure de la base de données et règles de sécurité (voir `LISEZMOI.md`) |
+| `01-schema.sql` à `10-paroles-et-demandes.sql` | Structure de la base de données et règles de sécurité (voir `LISEZMOI.md`) |
 | `supabase/` | Compléments de la base de données et fonctions automatiques |
 | `wrangler.jsonc`, `.assetsignore` | Publication sur Cloudflare et liste des fichiers jamais publiés |
 

@@ -14,6 +14,7 @@ Ces fichiers permettent de reconstruire la structure de la base **sans données 
 | `07-mise-a-jour-complete-etapes-7-a-12.sql` | Rôles, administrateurs, actualités, noms modifiables, équipes, photos et liens, bons plans |
 | `08-securite-urgent.sql` | Vue des sujets en lecture seule, droits inutiles retirés |
 | `09-lot1-securite.sql` | Quota des réponses, dates serveur, réponses d'un sujet dépublié, longueurs, plafonds, photos à 500 Ko |
+| `10-paroles-et-demandes.sql` | Cinq sujets par heure et par connexion, demandes d'accès reliées à la structure existante |
 
 **Avant l'étape 07** : remplacez `VOTRE_ADRESSE_EMAIL@exemple.fr` par l'adresse du propriétaire (le compte doit déjà exister sur le site).
 **Avant l'étape 04** : remplacez `ADRESSE_DU_MODERATEUR@exemple.fr` si vous voulez désigner un modérateur de test.
