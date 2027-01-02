@@ -1,6 +1,12 @@
 {
   // Site Quartier Coop : fichiers statiques publiés sur le Worker existant.
+  // worker.js ne sert que /transports et /agenda ; tout le reste est lu directement dans les fichiers.
   "name": "patient-bonus-c9d2",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./" }
+  "main": "./worker.js",
+  "assets": {
+    "directory": "./",
+    "binding": "ASSETS",
+    "run_worker_first": ["/transports", "/transports/", "/agenda", "/agenda/"]
+  }
 }

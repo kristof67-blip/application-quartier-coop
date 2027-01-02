@@ -43,6 +43,7 @@ Ce dépôt contient le code du site.
 | Fichier ou dossier | Rôle |
 |---|---|
 | `index.html` | Le site complet, en une seule page |
+| `worker.js` | Adresses directes `/transports` et `/agenda`, lues par Google (le contenu vient de `index.html`) |
 | `config.js` | Adresse du projet Supabase et clé publique (jamais de clé secrète) |
 | `sw.js`, `manifest.webmanifest`, `icon-*.png` | Installation du site sur l'écran d'accueil |
 | `fonts/` | Polices hébergées avec le site, sans appel à un tiers |

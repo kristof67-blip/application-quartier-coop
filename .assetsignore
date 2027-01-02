@@ -10,3 +10,6 @@ LICENSE
 test-connexion.html
 wrangler.jsonc
 .assetsignore
+worker.js
+node_modules
+.wrangler
